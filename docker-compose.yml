@@ -1,0 +1,15 @@
+services:
+  lighttest:
+    build: .
+    image: lighttest-api:1.0.0
+    container_name: lighttest-api
+    ports:
+      - "8000:8000"
+    environment:
+      LIGHTTEST_DB: /data/lighttest.db
+    volumes:
+      - lighttest-data:/data
+    restart: unless-stopped
+
+volumes:
+  lighttest-data:
